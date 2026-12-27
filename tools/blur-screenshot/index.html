@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blur Screenshot Online Free (100% Local, Zero Upload) — ReelDock Tools</title>
+    <meta
+      name="description"
+      content="Instantly blur or pixelate emails, API keys, and sensitive data in screenshots right in your browser. 100% local HTML5 Canvas processing — zero uploads, no watermark, paste with Ctrl+V."
+    />
+    <link rel="canonical" href="https://headermock.dev/tools/blur-screenshot/" />
+    <meta property="og:title" content="Blur Screenshot Online Free — 100% Local Privacy Redactor" />
+    <meta property="og:description" content="Paste (Ctrl+V) or drop a screenshot, drag to blur or pixelate emails & API keys locally in your browser, and download full-res PNG. Zero uploads." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://headermock.dev/tools/blur-screenshot/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Local Screenshot Privacy Blur Tool",
+        "url": "https://headermock.dev/tools/blur-screenshot/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free 100% local browser tool to blur, pixelate, or blackout sensitive information like emails, Stripe keys, and revenue in screenshots without uploading files to any server."
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #070b14;
+        --card: #11192d;
+        --panel: #0c1324;
+        --border: #23314d;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --sky: #38bdf8;
+        --em: #10b981;
+        --rec: #f43f5e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 20% 5%, #142240 0%, var(--bg) 55%);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+      }
+      a { color: var(--sky); text-decoration: none; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+      header {
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+        padding: 18px 0; border-bottom: 1px solid var(--border);
+      }
+      .logo { font-weight: 800; font-size: 19px; color: var(--text); display: flex; align-items: center; gap: 9px; }
+      .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--em); box-shadow: 0 0 0 3px rgba(16,185,129,0.28); }
+      .nav { display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; }
+      .nav a { color: var(--muted); }
+      .nav a:hover { color: var(--text); }
+      .hero { text-align: center; padding: 38px 0 22px; }
+      .pill {
+        display: inline-block; padding: 4px 13px; border-radius: 999px;
+        border: 1px solid rgba(16,185,129,0.45); background: rgba(16,185,129,0.12);
+        color: #6ee7b7; font-size: 13px; font-weight: 600; margin-bottom: 12px;
+      }
+      h1 { font-size: 34px; line-height: 1.18; margin: 0 0 10px; }
+      .lead { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 15px; }
+
+      .workspace {
+        background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+        padding: 18px; margin: 22px 0 30px;
+      }
+      .toolbar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+      }
+      .group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      button, .btn {
+        cursor: pointer; border: 1px solid var(--border); background: #18233c; color: var(--text);
+        padding: 8px 13px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex;
+        align-items: center; gap: 6px; transition: border-color 0.15s, background 0.15s;
+      }
+      button:hover:not(:disabled), .btn:hover { border-color: var(--sky); }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      button.active { background: rgba(56,189,248,0.18); border-color: var(--sky); color: #bae6fd; }
+      button.primary, .btn-primary { background: var(--em); border-color: var(--em); color: #042f2e; }
+      button.primary:hover:not(:disabled), .btn-primary:hover { background: #34d399; border-color: #34d399; }
+      .btn-rec { background: var(--rec); border-color: var(--rec); color: #fff; }
+      .btn-rec:hover { background: #fb7185; border-color: #fb7185; }
+      .slider-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); padding: 0 6px; }
+      input[type="range"] { accent-color: var(--sky); width: 92px; }
+
+      .stage {
+        position: relative; min-height: 410px; border-radius: 10px; background: var(--panel);
+        border: 2px dashed #2b3d60; display: flex; align-items: center; justify-content: center;
+        overflow: hidden; user-select: none;
+      }
+      .stage.has-image { border-style: solid; border-color: var(--border); padding: 14px; }
+      .stage.dragover { border-color: var(--em); background: rgba(16,185,129,0.08); }
+      .drop-empty { text-align: center; padding: 48px 20px; max-width: 480px; }
+      .drop-empty h2 { margin: 0 0 8px; font-size: 20px; }
+      .drop-empty p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+      .canvas-wrap { position: relative; display: none; max-width: 100%; }
+      .stage.has-image .canvas-wrap { display: inline-block; }
+      .stage.has-image .drop-empty { display: none; }
+      canvas {
+        display: block; max-width: 100%; max-height: 620px; width: auto; height: auto;
+        border-radius: 6px; cursor: crosshair; touch-action: none;
+      }
+      .status-bar {
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        margin-top: 12px; font-size: 13px; color: var(--muted);
+      }
+      .status-ok { color: #6ee7b7; font-weight: 600; }
+
+      .upsell {
+        background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.1));
+        border: 1px solid rgba(56,189,248,0.4); border-radius: 14px;
+        padding: 24px; margin: 28px 0; display: flex; justify-content: space-between;
+        align-items: center; flex-wrap: wrap; gap: 18px;
+      }
+      .upsell h2 { margin: 0 0 6px; font-size: 21px; }
+      .upsell p { margin: 0; color: var(--muted); max-width: 600px; font-size: 14px; }
+
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0 36px; }
+      .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+      .card h3 { margin: 0 0 8px; font-size: 16px; }
+      .card p { margin: 0; color: var(--muted); font-size: 14px; }
+      footer {
+        padding: 24px 0 42px; border-top: 1px solid var(--border);
+        display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        color: var(--muted); font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="/"><span class="dot"></span><span>HeaderMock &amp; ReelDock Tools</span></a>
+        <nav class="nav">
+          <a href="/reeldock/">ReelDock Recorder</a>
+          <a href="/">HeaderMock</a>
+          <a href="/alternatives/loom/">Loom Alternative</a>
+          <a href="/alternatives/screen-studio-windows/">Screen Studio Windows</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="pill">100% Client-Side Canvas · Zero Server Upload · No Watermark</div>
+        <h1>Blur Sensitive Info in Screenshots — Locally</h1>
+        <p class="lead">
+          Paste any screenshot with <strong>Ctrl+V</strong> (or drag &amp; drop), drag rectangles over emails,
+          Stripe keys, or revenue numbers, and export full-resolution PNG. Nothing ever leaves your browser.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Screenshot redaction editor">
+        <div class="toolbar">
+          <div class="group">
+            <input id="file-input" type="file" accept="image/*" hidden />
+            <button id="btn-upload" type="button">Upload Image</button>
+            <button id="btn-sample" type="button">Load Sample SaaS Dashboard</button>
+          </div>
+          <div class="group">
+            <button id="mode-blur" type="button" class="active">Blur</button>
+            <button id="mode-pixel" type="button">Pixelate</button>
+            <button id="mode-solid" type="button">Blackout</button>
+            <label class="slider-wrap">
+              Strength
+              <input id="strength" type="range" min="6" max="28" value="14" />
+              <span id="strength-val">14px</span>
+            </label>
+          </div>
+          <div class="group">
+            <button id="btn-undo" type="button" disabled>Undo</button>
+            <button id="btn-clear" type="button" disabled>Clear</button>
+            <button id="btn-copy" type="button" disabled>Copy PNG</button>
+            <button id="btn-download" type="button" class="primary" disabled>Download PNG</button>
+          </div>
+        </div>
+
+        <div id="stage" class="stage">
+          <div class="drop-empty">
+            <h2>Drop a screenshot here or press Ctrl+V</h2>
+            <p>Supports PNG, JPEG, WebP. Processed 100% locally in browser memory — safe for customer emails, API keys, and internal dashboards.</p>
+            <div class="group" style="justify-content: center;">
+              <button id="btn-upload-empty" type="button" class="primary">Choose Screenshot</button>
+              <button id="btn-sample-empty" type="button">Try Interactive Sample</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="editor"></canvas>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <span id="status-text">Tip: Press Ctrl+V anywhere on this page to paste a screenshot from your clipboard.</span>
+          <span id="region-count">0 redacted regions · 0 bytes uploaded</span>
+        </div>
+      </section>
+
+      <section class="upsell">
+        <div>
+          <h2>Need to blur emails &amp; API keys automatically while recording video?</h2>
+          <p>
+            <strong>ReelDock</strong> is our 100% local Chrome &amp; Edge screen recorder. Blur DOM elements in 1 click before recording,
+            auto-zoom smoothly on clicks, and auto-generate <code>repro.md</code> bug logs—no monthly Loom subscription.
+          </p>
+        </div>
+        <div class="group">
+          <a class="btn btn-rec" href="/reeldock/">Explore ReelDock</a>
+          <a class="btn btn-primary" href="https://www.creem.io/payment/prod_20RazHHTbLPBHTRROH5ka6" target="_blank" rel="noreferrer">
+            Lifetime Pro — $29
+          </a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3>Zero Uploads, Truly Private</h3>
+          <p>
+            Unlike online image editors that upload your billing screenshots to cloud servers, every blur,
+            pixelate, and blackout operation runs purely on your browser's local HTML5 Canvas.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Full Original Resolution</h3>
+          <p>
+            Exports crisp lossless PNGs at your screenshot's exact native pixel dimensions—no compression
+            artifacts, no watermarks, and no account wall.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Built for Bug Reports &amp; X Demos</h3>
+          <p>
+            Paste with Ctrl+V, drag over customer emails, Stripe/OpenAI keys, or MRR figures, click Copy PNG,
+            and paste straight into GitHub Issues, Linear, Slack, or X.
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <div>© 2026 HeaderMock &amp; ReelDock · 100% Local Browser Tools</div>
+        <div>
+          <a href="/">HeaderMock</a> ·
+          <a href="/reeldock/">ReelDock</a> ·
+          <a href="/alternatives/loom/">Loom Alternative</a> ·
+          <a href="/alternatives/requestly/">Requestly Alternative</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const fileInput = document.getElementById('file-input');
+        const stage = document.getElementById('stage');
+        const canvas = document.getElementById('editor');
+        const ctx = canvas.getContext('2d');
+        const statusText = document.getElementById('status-text');
+        const regionCount = document.getElementById('region-count');
+        const strengthInput = document.getElementById('strength');
+        const strengthVal = document.getElementById('strength-val');
+        const btnUndo = document.getElementById('btn-undo');
+        const btnClear = document.getElementById('btn-clear');
+        const btnCopy = document.getElementById('btn-copy');
+        const btnDownload = document.getElementById('btn-download');
+
+        const modeBtns = {
+          blur: document.getElementById('mode-blur'),
+          pixel: document.getElementById('mode-pixel'),
+          solid: document.getElementById('mode-solid'),
+        };
+
+        let sourceImg = null;
+        let mode = 'blur';
+        let strength = 14;
+        let regions = [];
+        let dragging = false;
+        let draftRect = null;
+
+        function setMode(next) {
+          mode = next;
+          Object.entries(modeBtns).forEach(([k, el]) => el.classList.toggle('active', k === next));
+        }
+        Object.entries(modeBtns).forEach(([k, el]) => el.addEventListener('click', () => setMode(k)));
+
+        strengthInput.addEventListener('input', () => {
+          strength = Number(strengthInput.value);
+          strengthVal.textContent = strength + 'px';
+        });
+
+        function updateControls() {
+          const hasImg = Boolean(sourceImg);
+          btnUndo.disabled = regions.length === 0;
+          btnClear.disabled = regions.length === 0;
+          btnCopy.disabled = !hasImg;
+          btnDownload.disabled = !hasImg;
+          regionCount.textContent = `${regions.length} redacted region${regions.length === 1 ? '' : 's'} · 0 bytes uploaded`;
+        }
+
+        function applyRegion(r) {
+          const x = Math.round(Math.min(r.x1, r.x2));
+          const y = Math.round(Math.min(r.y1, r.y2));
+          const w = Math.round(Math.abs(r.x2 - r.x1));
+          const h = Math.round(Math.abs(r.y2 - r.y1));
+          if (w < 3 || h < 3) return;
+
+          if (r.mode === 'solid') {
+            ctx.save();
+            ctx.fillStyle = '#050811';
+            ctx.fillRect(x, y, w, h);
+            ctx.restore();
+            return;
+          }
+
+          if (r.mode === 'pixel') {
+            const block = Math.max(6, Math.round(r.strength * 0.9));
+            const sw = Math.max(1, Math.ceil(w / block));
+            const sh = Math.max(1, Math.ceil(h / block));
+            const tmp = document.createElement('canvas');
+            tmp.width = sw;
+            tmp.height = sh;
+            const tctx = tmp.getContext('2d');
+            tctx.drawImage(canvas, x, y, w, h, 0, 0, sw, sh);
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(tmp, 0, 0, sw, sh, x, y, w, h);
+            ctx.restore();
+            return;
+          }
+
+          // Gaussian blur with padded clip to prevent edge bleed
+          const pad = r.strength * 2;
+          const sx = Math.max(0, x - pad);
+          const sy = Math.max(0, y - pad);
+          const sw = Math.min(canvas.width - sx, w + pad * 2);
+          const sh = Math.min(canvas.height - sy, h + pad * 2);
+          const tmp = document.createElement('canvas');
+          tmp.width = sw;
+          tmp.height = sh;
+          const tctx = tmp.getContext('2d');
+          tctx.filter = `blur(${r.strength}px)`;
+          tctx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x, y, w, h);
+          ctx.clip();
+          ctx.drawImage(tmp, sx, sy);
+          ctx.restore();
+        }
+
+        function render() {
+          if (!sourceImg) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(sourceImg, 0, 0);
+          for (const r of regions) applyRegion(r);
+          if (draftRect) {
+            applyRegion(draftRect);
+            const x = Math.min(draftRect.x1, draftRect.x2);
+            const y = Math.min(draftRect.y1, draftRect.y2);
+            const w = Math.abs(draftRect.x2 - draftRect.x1);
+            const h = Math.abs(draftRect.y2 - draftRect.y1);
+            ctx.save();
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = Math.max(2, Math.round(canvas.width / 500));
+            ctx.setLineDash([8, 5]);
+            ctx.strokeRect(x, y, w, h);
+            ctx.restore();
+          }
+          updateControls();
+        }
+
+        function loadImageObject(img, label) {
+          sourceImg = img;
+          regions = [];
+          draftRect = null;
+          canvas.width = img.naturalWidth || img.width;
+          canvas.height = img.naturalHeight || img.height;
+          stage.classList.add('has-image');
+          statusText.innerHTML = `<span class="status-ok">Loaded ${label} (${canvas.width}×${canvas.height})</span> — drag anywhere on the image to redact.`;
+          render();
+        }
+
+        function loadBlob(blob, label) {
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            loadImageObject(img, label || 'screenshot');
+          };
+          img.src = url;
+        }
+
+        function loadSample() {
+          const s = document.createElement('canvas');
+          s.width = 960;
+          s.height = 540;
+          const sc = s.getContext('2d');
+          sc.fillStyle = '#0b1120';
+          sc.fillRect(0, 0, 960, 540);
+          sc.fillStyle = '#131d33';
+          sc.fillRect(50, 46, 860, 448);
+          sc.strokeStyle = '#243454';
+          sc.lineWidth = 2;
+          sc.strokeRect(50, 46, 860, 448);
+          sc.fillStyle = '#f8fafc';
+          sc.font = '700 28px system-ui, sans-serif';
+          sc.fillText('Acme SaaS Billing & API Settings', 88, 108);
+          sc.fillStyle = '#94a3b8';
+          sc.font = '500 16px system-ui, sans-serif';
+          sc.fillText('Drag over the blue sensitive values below to test instant local privacy blur:', 88, 142);
+
+          const rows = [
+            ['Owner Email', 'founder@acme-saas.io'],
+            ['Stripe Live Secret Key', 'sk_live_51N9x84kLmP2qR7vW99aB'],
+            ['Monthly Recurring Revenue', '$48,290.00 / month'],
+            ['Webhook Signing Secret', 'whsec_8f42b9c1a03e774d2e11'],
+          ];
+          rows.forEach(([k, v], i) => {
+            const y = 205 + i * 68;
+            sc.fillStyle = '#1e293b';
+            sc.fillRect(88, y - 34, 784, 52);
+            sc.fillStyle = '#cbd5e1';
+            sc.font = '600 17px system-ui, sans-serif';
+            sc.fillText(k, 110, y);
+            sc.fillStyle = '#38bdf8';
+            sc.font = '600 17px Consolas, monospace';
+            sc.textAlign = 'right';
+            sc.fillText(v, 850, y);
+            sc.textAlign = 'left';
+          });
+          const img = new Image();
+          img.onload = () => loadImageObject(img, 'Sample SaaS Dashboard');
+          img.src = s.toDataURL('image/png');
+        }
+
+        function pointerCoords(e) {
+          const rect = canvas.getBoundingClientRect();
+          const scaleX = canvas.width / rect.width;
+          const scaleY = canvas.height / rect.height;
+          return {
+            x: Math.max(0, Math.min(canvas.width, (e.clientX - rect.left) * scaleX)),
+            y: Math.max(0, Math.min(canvas.height, (e.clientY - rect.top) * scaleY)),
+          };
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (!sourceImg) return;
+          try { canvas.setPointerCapture(e.pointerId); } catch {}
+          dragging = true;
+          const p = pointerCoords(e);
+          draftRect = { x1: p.x, y1: p.y, x2: p.x, y2: p.y, mode, strength };
+          render();
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!dragging || !draftRect) return;
+          const p = pointerCoords(e);
+          draftRect.x2 = p.x;
+          draftRect.y2 = p.y;
+          render();
+        });
+
+        function finishDrag() {
+          if (!dragging || !draftRect) return;
+          dragging = false;
+          if (Math.abs(draftRect.x2 - draftRect.x1) >= 4 && Math.abs(draftRect.y2 - draftRect.y1) >= 4) {
+            regions.push(draftRect);
+          }
+          draftRect = null;
+          render();
+        }
+        canvas.addEventListener('pointerup', finishDrag);
+        canvas.addEventListener('pointercancel', finishDrag);
+
+        document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
+        document.getElementById('btn-upload-empty').addEventListener('click', () => fileInput.click());
+        document.getElementById('btn-sample').addEventListener('click', loadSample);
+        document.getElementById('btn-sample-empty').addEventListener('click', loadSample);
+
+        fileInput.addEventListener('change', () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (file) loadBlob(file, file.name);
+          fileInput.value = '';
+        });
+
+        window.addEventListener('paste', (e) => {
+          const items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          for (const item of items) {
+            if (item.type.startsWith('image/')) {
+              const blob = item.getAsFile();
+              if (blob) loadBlob(blob, 'Pasted Clipboard Image');
+              break;
+            }
+          }
+        });
+
+        stage.addEventListener('dragover', (e) => { e.preventDefault(); stage.classList.add('dragover'); });
+        stage.addEventListener('dragleave', () => stage.classList.remove('dragover'));
+        stage.addEventListener('drop', (e) => {
+          e.preventDefault();
+          stage.classList.remove('dragover');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file && file.type.startsWith('image/')) loadBlob(file, file.name);
+        });
+
+        btnUndo.addEventListener('click', () => { regions.pop(); render(); });
+        btnClear.addEventListener('click', () => { regions = []; render(); });
+
+        btnDownload.addEventListener('click', () => {
+          if (!sourceImg) return;
+          const a = document.createElement('a');
+          a.download = 'redacted-screenshot.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+          statusText.innerHTML = '<span class="status-ok">Downloaded redacted-screenshot.png (100% locally).</span>';
+        });
+
+        btnCopy.addEventListener('click', async () => {
+          if (!sourceImg) return;
+          try {
+            const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            statusText.innerHTML = '<span class="status-ok">Copied full-res PNG to clipboard!</span>';
+          } catch {
+            statusText.textContent = 'Clipboard image copy unavailable in this browser context — use Download PNG instead.';
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

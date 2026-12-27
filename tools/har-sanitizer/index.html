@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAR File Sanitizer Online Free (100% Local, Strip Tokens &amp; Cookies) — HeaderMock Tools</title>
+    <meta
+      name="description"
+      content="Sanitize Chrome & Edge .har network logs 100% locally in your browser before sharing with support, Jira, or AI. Auto-strip Authorization headers, Cookies, Bearer JWTs, Stripe/OpenAI API keys, and emails — zero upload."
+    />
+    <link rel="canonical" href="https://headermock.dev/tools/har-sanitizer/" />
+    <meta property="og:title" content="HAR File Sanitizer — Strip Tokens, Cookies & Secrets Locally" />
+    <meta property="og:description" content="100% client-side .har cleaner. Strip Authorization, Cookie, JWTs, API keys, and emails without uploading sensitive logs to any server." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://headermock.dev/tools/har-sanitizer/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Local HAR File Sanitizer",
+        "url": "https://headermock.dev/tools/har-sanitizer/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free 100% browser-side tool to strip Authorization headers, cookies, JWT tokens, API keys, and emails from HTTP Archive (.har) files before sharing."
+      }
+    </script>
+    <style>
+      :root { --bg:#0b1120; --card:#131c31; --panel:#090f1d; --border:#24324d; --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; --sky:#38bdf8; --warn:#fb7185; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:radial-gradient(circle at 20% 5%, #13233d 0%, var(--bg) 55%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.6; }
+      a { color:var(--accent); text-decoration:none; }
+      .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+      header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:18px 0; border-bottom:1px solid var(--border); }
+      .logo { font-weight:800; font-size:19px; color:var(--text); }
+      .nav { display:flex; gap:18px; font-size:14px; flex-wrap:wrap; }
+      .nav a { color:var(--muted); }
+      .nav a:hover { color:var(--text); }
+      .hero { text-align:center; padding:38px 0 22px; }
+      .pill { display:inline-block; padding:4px 13px; border-radius:999px; border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.12); color:#6ee7b7; font-size:13px; font-weight:600; margin-bottom:12px; }
+      h1 { font-size:34px; line-height:1.18; margin:0 0 10px; }
+      .lead { color:var(--muted); max-width:700px; margin:0 auto; font-size:15px; }
+      .workspace { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin:22px 0 28px; }
+      .toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:16px; }
+      .group { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+      button, .btn { cursor:pointer; border:1px solid var(--border); background:#18233c; color:var(--text); padding:8px 14px; border-radius:8px; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; }
+      button:hover:not(:disabled), .btn:hover { border-color:var(--sky); }
+      button:disabled { opacity:0.45; cursor:not-allowed; }
+      button.primary, .btn-primary { background:var(--accent); border-color:var(--accent); color:#042f2e; }
+      .checks { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:#cbd5e1; margin-bottom:14px; }
+      .checks label { display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
+      .checks input { accent-color:var(--accent); }
+      .drop { border:2px dashed #2b3d60; border-radius:10px; background:var(--panel); padding:26px; text-align:center; margin-bottom:14px; }
+      .drop.dragover { border-color:var(--accent); background:rgba(16,185,129,0.08); }
+      .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
+      .stat { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+      .stat .num { font-size:24px; font-weight:800; color:#6ee7b7; }
+      .stat .lbl { font-size:12px; color:var(--muted); }
+      textarea { width:100%; min-height:260px; background:var(--panel); color:#e2e8f0; border:1px solid var(--border); border-radius:10px; padding:14px; font-family:Consolas,'Cascadia Code',monospace; font-size:12.5px; resize:vertical; }
+      .upsell { background:linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.1)); border:1px solid rgba(16,185,129,0.4); border-radius:14px; padding:22px; margin:24px 0 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+      .upsell h2 { margin:0 0 6px; font-size:20px; }
+      .upsell p { margin:0; color:var(--muted); max-width:600px; font-size:14px; }
+      footer { padding:24px 0 42px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="/">HeaderMock Tools</a>
+        <nav class="nav">
+          <a href="/tools/">All Free Tools</a>
+          <a href="/tools/blur-screenshot/">Blur Screenshot</a>
+          <a href="/tools/curl-to-mock/">cURL to Mock</a>
+          <a href="/">HeaderMock ($19)</a>
+          <a href="/reeldock/">ReelDock ($29)</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="pill">100% Browser-Side · Zero Server Upload · Safe for Production HARs</div>
+        <h1>Sanitize .HAR Network Logs Before Sharing</h1>
+        <p class="lead">
+          Chrome &amp; Edge <code>.har</code> exports contain live session cookies, Bearer JWTs, and API keys.
+          Drop your HAR file below to redact secrets 100% locally before attaching to Jira, GitHub, vendor tickets, or AI chats.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="toolbar">
+          <div class="group">
+            <input id="har-file" type="file" accept=".har,.json,application/json" hidden />
+            <button id="btn-upload" type="button">Upload .har File</button>
+            <button id="btn-sample" type="button">Load Sample Auth HAR</button>
+          </div>
+          <div class="group">
+            <button id="btn-copy" type="button" disabled>Copy Clean JSON</button>
+            <button id="btn-download" type="button" class="primary" disabled>Download Sanitized .har</button>
+          </div>
+        </div>
+
+        <div class="checks">
+          <label><input id="opt-auth" type="checkbox" checked /> Authorization / API Keys</label>
+          <label><input id="opt-cookies" type="checkbox" checked /> Cookies &amp; Set-Cookie</label>
+          <label><input id="opt-jwt" type="checkbox" checked /> Bearer JWTs &amp; Stripe/OpenAI Keys</label>
+          <label><input id="opt-emails" type="checkbox" checked /> Emails in payloads</label>
+          <label><input id="opt-query" type="checkbox" checked /> Sensitive URL params (token, key, secret)</label>
+        </div>
+
+        <div id="dropzone" class="drop">
+          <strong>Drop a <code>.har</code> file here</strong> or click <em>Upload .har File</em> — processed strictly in local browser memory (0 bytes leave your machine).
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div id="st-entries" class="num">0</div><div class="lbl">HTTP Entries Parsed</div></div>
+          <div class="stat"><div id="st-headers" class="num">0</div><div class="lbl">Headers / Cookies Redacted</div></div>
+          <div class="stat"><div id="st-bodies" class="num">0</div><div class="lbl">Tokens / Emails Scrubbed</div></div>
+          <div class="stat"><div class="num">0 B</div><div class="lbl">Uploaded to Cloud</div></div>
+        </div>
+
+        <textarea id="preview" readonly placeholder="Sanitized HAR preview will appear here..."></textarea>
+      </section>
+
+      <section class="upsell">
+        <div>
+          <h2>Debugging HTTP headers &amp; mocking APIs every day?</h2>
+          <p>
+            <strong>HeaderMock</strong> lets you override request/response headers, fix CORS in 1 click, import ModHeader JSON,
+            and mock REST/GraphQL APIs locally inside Chrome &amp; Edge—zero telemetry, pay $19 once.
+          </p>
+        </div>
+        <div class="group">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/fgjdcpipckidknaakbofndpenomhdkbb" target="_blank" rel="noreferrer">Install Free on Chrome</a>
+          <a class="btn" href="https://www.creem.io/payment/prod_6jvsY5hR6CxacP3GkTx1Zk" target="_blank" rel="noreferrer">Lifetime Pro — $19</a>
+        </div>
+      </section>
+
+      <footer>
+        <div>© 2026 HeaderMock Studio · 100% Local Developer Tools</div>
+        <div><a href="/tools/">Free Tools</a> · <a href="/">HeaderMock</a> · <a href="/reeldock/">ReelDock</a> · <a href="/alternatives/requestly/">Requestly Alternative</a></div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const fileInput = document.getElementById('har-file');
+        const dropzone = document.getElementById('dropzone');
+        const preview = document.getElementById('preview');
+        const btnCopy = document.getElementById('btn-copy');
+        const btnDownload = document.getElementById('btn-download');
+        const stEntries = document.getElementById('st-entries');
+        const stHeaders = document.getElementById('st-headers');
+        const stBodies = document.getElementById('st-bodies');
+
+        const opts = {
+          auth: document.getElementById('opt-auth'),
+          cookies: document.getElementById('opt-cookies'),
+          jwt: document.getElementById('opt-jwt'),
+          emails: document.getElementById('opt-emails'),
+          query: document.getElementById('opt-query'),
+        };
+
+        let rawHar = null;
+        let currentFilename = 'sanitized.har';
+        let sanitizedText = '';
+
+        const AUTH_HEADERS = /^(authorization|proxy-authorization|x-api-key|api-key|x-auth-token|x-access-token|x-csrf-token|x-xsrf-token|x-session-token|private-token)$/i;
+        const COOKIE_HEADERS = /^(cookie|set-cookie)$/i;
+        const SENSITIVE_PARAMS = /^(token|access_token|refresh_token|id_token|api_key|apikey|key|secret|password|passwd|auth|signature|sig|session|session_id)$/i;
+
+        function scrubString(str, counter) {
+          if (typeof str !== 'string' || !str) return str;
+          let out = str;
+          if (opts.jwt.checked) {
+            out = out.replace(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g, () => { counter.bodies++; return '[REDACTED_JWT]'; });
+            out = out.replace(/\b(sk_live_|sk_test_|pk_live_|ghp_|gho_|github_pat_|xoxb-|xoxp-|AKIA|whsec_)[A-Za-z0-9_-]{8,}\b/g, (m, p) => { counter.bodies++; return p + '[REDACTED]'; });
+            out = out.replace(/Bearer\s+[A-Za-z0-9._-]{12,}/gi, () => { counter.bodies++; return 'Bearer [REDACTED_TOKEN]'; });
+          }
+          if (opts.emails.checked) {
+            out = out.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, () => { counter.bodies++; return '[REDACTED_EMAIL]'; });
+          }
+          return out;
+        }
+
+        function redactHeaders(arr, counter) {
+          if (!Array.isArray(arr)) return;
+          for (const h of arr) {
+            if (!h || typeof h.name !== 'string') continue;
+            if (opts.auth.checked && AUTH_HEADERS.test(h.name)) {
+              h.value = '[REDACTED_AUTH]';
+              counter.headers++;
+            } else if (opts.cookies.checked && COOKIE_HEADERS.test(h.name)) {
+              h.value = '[REDACTED_COOKIE]';
+              counter.headers++;
+            } else if (typeof h.value === 'string') {
+              h.value = scrubString(h.value, counter);
+            }
+          }
+        }
+
+        function sanitize() {
+          if (!rawHar) return;
+          const clone = JSON.parse(JSON.stringify(rawHar));
+          const entries = (clone.log && Array.isArray(clone.log.entries)) ? clone.log.entries : [];
+          const counter = { headers: 0, bodies: 0 };
+
+          for (const entry of entries) {
+            if (entry.request) {
+              redactHeaders(entry.request.headers, counter);
+              if (opts.cookies.checked && Array.isArray(entry.request.cookies)) {
+                for (const c of entry.request.cookies) { c.value = '[REDACTED_COOKIE]'; counter.headers++; }
+              }
+              if (opts.query.checked && Array.isArray(entry.request.queryString)) {
+                for (const q of entry.request.queryString) {
+                  if (SENSITIVE_PARAMS.test(q.name)) { q.value = '[REDACTED]'; counter.bodies++; }
+                }
+              }
+              if (opts.query.checked && typeof entry.request.url === 'string') {
+                try {
+                  const u = new URL(entry.request.url);
+                  let changed = false;
+                  for (const [k] of u.searchParams) {
+                    if (SENSITIVE_PARAMS.test(k)) { u.searchParams.set(k, 'REDACTED'); changed = true; counter.bodies++; }
+                  }
+                  if (changed) entry.request.url = u.toString();
+                } catch {}
+              }
+              if (entry.request.postData && typeof entry.request.postData.text === 'string') {
+                entry.request.postData.text = scrubString(entry.request.postData.text, counter);
+              }
+            }
+            if (entry.response) {
+              redactHeaders(entry.response.headers, counter);
+              if (opts.cookies.checked && Array.isArray(entry.response.cookies)) {
+                for (const c of entry.response.cookies) { c.value = '[REDACTED_COOKIE]'; counter.headers++; }
+              }
+              if (entry.response.content && typeof entry.response.content.text === 'string') {
+                entry.response.content.text = scrubString(entry.response.content.text, counter);
+              }
+            }
+          }
+
+          sanitizedText = JSON.stringify(clone, null, 2);
+          stEntries.textContent = String(entries.length);
+          stHeaders.textContent = String(counter.headers);
+          stBodies.textContent = String(counter.bodies);
+          preview.value = sanitizedText.slice(0, 24000) + (sanitizedText.length > 24000 ? '\n\n... (preview truncated; full sanitized HAR included in download)' : '');
+          btnCopy.disabled = false;
+          btnDownload.disabled = false;
+        }
+
+        function loadText(text, name) {
+          try {
+            rawHar = JSON.parse(text);
+            currentFilename = name.replace(/\.har$/i, '') + '-sanitized.har';
+            sanitize();
+          } catch (err) {
+            preview.value = 'Error parsing HAR JSON: ' + err.message;
+          }
+        }
+
+        Object.values(opts).forEach((el) => el.addEventListener('change', sanitize));
+
+        document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', async () => {
+          const f = fileInput.files && fileInput.files[0];
+          if (f) loadText(await f.text(), f.name);
+          fileInput.value = '';
+        });
+
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) loadText(await f.text(), f.name);
+        });
+
+        document.getElementById('btn-sample').addEventListener('click', () => {
+          const sample = {
+            log: {
+              version: '1.2',
+              creator: { name: 'Chrome DevTools', version: '132' },
+              entries: [
+                {
+                  request: {
+                    method: 'POST',
+                    url: 'https://api.acmesaas.io/v1/checkout?api_key=live_9911223344',
+                    headers: [
+                      { name: 'Authorization', value: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYWRtaW4ifQ.sig9876543210' },
+                      { name: 'Cookie', value: 'session_id=s_928374928374; csrf=abc123' },
+                      { name: 'Content-Type', value: 'application/json' },
+                    ],
+                    cookies: [{ name: 'session_id', value: 's_928374928374' }],
+                    queryString: [{ name: 'api_key', value: 'live_9911223344' }],
+                    postData: { text: '{"email":"founder@acme-corp.io","stripeKey":"sk_live_51N9x84kLmP2qR7vW"}' },
+                  },
+                  response: {
+                    status: 500,
+                    headers: [{ name: 'Set-Cookie', value: 'sid=topsecret999; HttpOnly' }],
+                    content: { text: '{"error":"timeout","owner":"ops@acme-corp.io"}' },
+                  },
+                },
+              ],
+            },
+          };
+          loadText(JSON.stringify(sample), 'sample-checkout.har');
+        });
+
+        btnCopy.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(sanitizedText);
+          btnCopy.textContent = 'Copied!';
+          setTimeout(() => { btnCopy.textContent = 'Copy Clean JSON'; }, 1500);
+        });
+
+        btnDownload.addEventListener('click', () => {
+          const blob = new Blob([sanitizedText], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = currentFilename;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      })();
+    </script>
+  </body>
+</html>

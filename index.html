@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free 100% Local Browser Tools for Developers — HeaderMock &amp; ReelDock</title>
+    <meta
+      name="description"
+      content="Privacy-first, 100% local browser utilities for developers & makers: Blur screenshots without uploads, sanitize .HAR network logs, and convert cURL to HTTP header/mock rules."
+    />
+    <link rel="canonical" href="https://headermock.dev/tools/" />
+    <style>
+      :root { --bg:#070b14; --card:#11192d; --border:#23314d; --text:#f8fafc; --muted:#94a3b8; --sky:#38bdf8; --em:#10b981; --rec:#f43f5e; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:radial-gradient(circle at 20% 8%, #142240 0%, var(--bg) 55%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.6; }
+      a { color:var(--sky); text-decoration:none; }
+      .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+      header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:18px 0; border-bottom:1px solid var(--border); }
+      .logo { font-weight:800; font-size:19px; color:var(--text); }
+      .nav { display:flex; gap:18px; font-size:14px; flex-wrap:wrap; }
+      .nav a { color:var(--muted); }
+      .nav a:hover { color:var(--text); }
+      .hero { text-align:center; padding:52px 0 30px; }
+      .pill { display:inline-block; padding:4px 13px; border-radius:999px; border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.12); color:#6ee7b7; font-size:13px; font-weight:600; margin-bottom:14px; }
+      h1 { font-size:38px; line-height:1.15; margin:0 0 12px; }
+      .lead { color:var(--muted); max-width:650px; margin:0 auto; font-size:16px; }
+      .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; margin:30px 0 42px; }
+      .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+      .card h2 { margin:0 0 8px; font-size:19px; }
+      .card p { margin:0; color:var(--muted); font-size:14px; }
+      .btn { display:inline-block; padding:10px 16px; border-radius:8px; font-weight:700; font-size:14px; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.4); color:#bae6fd; text-align:center; }
+      .btn-em { background:var(--em); border-color:var(--em); color:#042f2e; }
+      .btn-rec { background:var(--rec); border-color:var(--rec); color:#fff; }
+      footer { padding:24px 0 42px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="/">HeaderMock Studio</a>
+        <nav class="nav">
+          <a href="/">HeaderMock</a>
+          <a href="/reeldock/">ReelDock</a>
+          <a href="/alternatives/loom/">Loom Alternative</a>
+          <a href="/alternatives/requestly/">Requestly Alternative</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="pill">Zero Uploads · Zero Logins · 100% Client-Side</div>
+        <h1>Free Local Developer Tools</h1>
+        <p class="lead">Fast, private browser utilities built for engineers, QA teams, and indie makers. Everything executes strictly inside your browser tab.</p>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div>
+            <h2>Blur Screenshot Locally</h2>
+            <p>Paste with Ctrl+V or drop an image, drag to Gaussian-blur, pixelate, or blackout emails, Stripe keys, and MRR, and export full-res PNG.</p>
+          </div>
+          <a class="btn" href="/tools/blur-screenshot/">Open Blur Tool →</a>
+        </div>
+        <div class="card">
+          <div>
+            <h2>HAR File Sanitizer</h2>
+            <p>Drop any Chrome/Edge <code>.har</code> capture to strip Authorization headers, Cookies, Bearer JWTs, API keys, and emails locally before sharing.</p>
+          </div>
+          <a class="btn" href="/tools/har-sanitizer/">Open HAR Sanitizer →</a>
+        </div>
+        <div class="card">
+          <div>
+            <h2>cURL to Mock &amp; Headers</h2>
+            <p>Paste DevTools "Copy as cURL" to extract HTTP headers, redact auth tokens, and export HeaderMock/ModHeader JSON or clean <code>fetch()</code> code.</p>
+          </div>
+          <a class="btn" href="/tools/curl-to-mock/">Open cURL Converter →</a>
+        </div>
+      </section>
+
+      <h2 style="font-size:24px;margin:0 0 12px;">Chrome &amp; Edge Extensions (One-Time Pro, Zero Subscriptions)</h2>
+      <section class="grid" style="margin-top:14px;">
+        <div class="card">
+          <div>
+            <h2>ReelDock — Local Screen Recorder</h2>
+            <p>Unlimited local recording, 1-click live DOM privacy blur, spring Click Auto-Zoom, and automatic <code>repro.md</code> bug logs. Free core · $29 lifetime.</p>
+          </div>
+          <a class="btn btn-rec" href="/reeldock/">Explore ReelDock →</a>
+        </div>
+        <div class="card">
+          <div>
+            <h2>HeaderMock — HTTP Headers &amp; API Mock</h2>
+            <p>Zero-telemetry HTTP header modifier, URL redirects, 1-click ModHeader JSON import, and local REST/GraphQL mocking. Free core · $19 lifetime.</p>
+          </div>
+          <a class="btn btn-em" href="/">Explore HeaderMock →</a>
+        </div>
+      </section>
+
+      <footer>
+        <div>© 2026 HeaderMock Studio</div>
+        <div><a href="/">HeaderMock</a> · <a href="/reeldock/">ReelDock</a> · <a href="/sitemap.xml">Sitemap</a></div>
+      </footer>
+    </div>
+  </body>
+</html>

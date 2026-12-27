@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cURL to JSON Mock &amp; HTTP Header Parser (100% Local) — HeaderMock Tools</title>
+    <meta
+      name="description"
+      content="Paste any Chrome DevTools 'Copy as cURL' command to parse headers, strip auth secrets, generate clean fetch() code, and export a ready-to-import HeaderMock JSON profile 100% locally."
+    />
+    <link rel="canonical" href="https://headermock.dev/tools/curl-to-mock/" />
+    <meta property="og:title" content="cURL to HeaderMock JSON & Fetch Converter (100% Local)" />
+    <meta property="og:description" content="Parse Copy-as-cURL commands locally in your browser: extract HTTP headers, redact tokens, and export HeaderMock rules or fetch() code." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://headermock.dev/tools/curl-to-mock/" />
+    <style>
+      :root { --bg:#0b1120; --card:#131c31; --panel:#090f1d; --border:#24324d; --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; --sky:#38bdf8; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:radial-gradient(circle at 20% 5%, #13233d 0%, var(--bg) 55%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.6; }
+      a { color:var(--accent); text-decoration:none; }
+      .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+      header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:18px 0; border-bottom:1px solid var(--border); }
+      .logo { font-weight:800; font-size:19px; color:var(--text); }
+      .nav { display:flex; gap:18px; font-size:14px; flex-wrap:wrap; }
+      .nav a { color:var(--muted); }
+      .nav a:hover { color:var(--text); }
+      .hero { text-align:center; padding:38px 0 22px; }
+      .pill { display:inline-block; padding:4px 13px; border-radius:999px; border:1px solid rgba(56,189,248,0.45); background:rgba(56,189,248,0.12); color:#7dd3fc; font-size:13px; font-weight:600; margin-bottom:12px; }
+      h1 { font-size:34px; line-height:1.18; margin:0 0 10px; }
+      .lead { color:var(--muted); max-width:690px; margin:0 auto; font-size:15px; }
+      .workspace { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin:22px 0 28px; }
+      .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+      .toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+      .group { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+      button, .btn { cursor:pointer; border:1px solid var(--border); background:#18233c; color:var(--text); padding:8px 14px; border-radius:8px; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; }
+      button:hover, .btn:hover { border-color:var(--sky); }
+      button.active { background:rgba(56,189,248,0.18); border-color:var(--sky); color:#bae6fd; }
+      button.primary, .btn-primary { background:var(--accent); border-color:var(--accent); color:#042f2e; }
+      label.lbl { display:block; font-size:13px; font-weight:700; color:#cbd5e1; margin-bottom:8px; }
+      textarea { width:100%; min-height:270px; background:var(--panel); color:#e2e8f0; border:1px solid var(--border); border-radius:10px; padding:14px; font-family:Consolas,'Cascadia Code',monospace; font-size:12.5px; resize:vertical; }
+      .upsell { background:linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.1)); border:1px solid rgba(16,185,129,0.4); border-radius:14px; padding:22px; margin:24px 0 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+      .upsell h2 { margin:0 0 6px; font-size:20px; }
+      .upsell p { margin:0; color:var(--muted); max-width:600px; font-size:14px; }
+      footer { padding:24px 0 42px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="/">HeaderMock Tools</a>
+        <nav class="nav">
+          <a href="/tools/">All Free Tools</a>
+          <a href="/tools/har-sanitizer/">HAR Sanitizer</a>
+          <a href="/tools/blur-screenshot/">Blur Screenshot</a>
+          <a href="/">HeaderMock ($19)</a>
+          <a href="/reeldock/">ReelDock ($29)</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="pill">100% Local Parser · Works With DevTools "Copy as cURL"</div>
+        <h1>Convert cURL to Mock Rules &amp; Header Profiles</h1>
+        <p class="lead">
+          Paste any <code>curl</code> command from Chrome or Edge DevTools to extract HTTP headers, generate
+          a ready-to-import <strong>HeaderMock / ModHeader JSON profile</strong>, or output clean <code>fetch()</code> code—without sending tokens to a server.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="toolbar">
+          <div class="group">
+            <button id="btn-sample" type="button">Load Sample cURL</button>
+            <label style="font-size:13px;color:#cbd5e1;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input id="opt-redact" type="checkbox" style="accent-color:#10b981;" /> Redact Auth/Cookies
+            </label>
+          </div>
+          <div class="group">
+            <button id="tab-headermock" type="button" class="active">HeaderMock JSON</button>
+            <button id="tab-fetch" type="button">fetch() JS</button>
+            <button id="btn-copy" type="button" class="primary">Copy Output</button>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div>
+            <label class="lbl" for="curl-in">Input cURL Command</label>
+            <textarea id="curl-in" placeholder="curl 'https://api.example.com/v1/orders' -H 'Authorization: Bearer ...' -H 'X-Tenant: staging'"></textarea>
+          </div>
+          <div>
+            <label class="lbl" id="out-label" for="curl-out">HeaderMock / ModHeader Import JSON</label>
+            <textarea id="curl-out" readonly placeholder="Parsed JSON or fetch() snippet will appear here..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="upsell">
+        <div>
+          <h2>Apply those HTTP headers &amp; mock API responses right inside Chrome</h2>
+          <p>
+            Import the generated JSON straight into <strong>HeaderMock</strong>—100% local, zero telemetry,
+            REST &amp; GraphQL mocking with custom status codes and simulated delay. Free core or $19 lifetime Pro.
+          </p>
+        </div>
+        <div class="group">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/fgjdcpipckidknaakbofndpenomhdkbb" target="_blank" rel="noreferrer">Install Free on Chrome</a>
+          <a class="btn" href="https://www.creem.io/payment/prod_6jvsY5hR6CxacP3GkTx1Zk" target="_blank" rel="noreferrer">Lifetime Pro — $19</a>
+        </div>
+      </section>
+
+      <footer>
+        <div>© 2026 HeaderMock Studio · 100% Local Developer Tools</div>
+        <div><a href="/tools/">Free Tools</a> · <a href="/">HeaderMock</a> · <a href="/reeldock/">ReelDock</a> · <a href="/alternatives/requestly/">Requestly Alternative</a></div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const input = document.getElementById('curl-in');
+        const output = document.getElementById('curl-out');
+        const outLabel = document.getElementById('out-label');
+        const optRedact = document.getElementById('opt-redact');
+        const tabHM = document.getElementById('tab-headermock');
+        const tabFetch = document.getElementById('tab-fetch');
+        const btnCopy = document.getElementById('btn-copy');
+        let mode = 'headermock';
+
+        function tokenize(cmd) {
+          const cleaned = cmd.replace(/\\\r?\n/g, ' ').trim();
+          const tokens = [];
+          let cur = '', quote = null;
+          for (let i = 0; i < cleaned.length; i++) {
+            const ch = cleaned[i];
+            if (quote) {
+              if (ch === quote) { quote = null; }
+              else if (ch === '\\' && quote === '"' && i + 1 < cleaned.length) { cur += cleaned[++i]; }
+              else { cur += ch; }
+            } else if (ch === "'" || ch === '"') {
+              quote = ch;
+            } else if (/\s/.test(ch)) {
+              if (cur) { tokens.push(cur); cur = ''; }
+            } else {
+              cur += ch;
+            }
+          }
+          if (cur) tokens.push(cur);
+          return tokens;
+        }
+
+        function parseCurl(cmd) {
+          const toks = tokenize(cmd);
+          let url = '', method = '', body = null;
+          const headers = [];
+          for (let i = 0; i < toks.length; i++) {
+            const t = toks[i];
+            if (t === 'curl') continue;
+            if ((t === '-X' || t === '--request') && toks[i + 1]) { method = toks[++i].toUpperCase(); continue; }
+            if ((t === '-H' || t === '--header') && toks[i + 1]) {
+              const raw = toks[++i];
+              const idx = raw.indexOf(':');
+              if (idx > 0) {
+                const name = raw.slice(0, idx).trim();
+                let value = raw.slice(idx + 1).trim();
+                if (optRedact.checked && /^(authorization|cookie|x-api-key|api-key)$/i.test(name)) {
+                  value = '[REDACTED]';
+                }
+                headers.push({ name, value });
+              }
+              continue;
+            }
+            if ((t === '-d' || t === '--data' || t === '--data-raw' || t === '--data-binary') && toks[i + 1]) {
+              body = toks[++i];
+              if (!method) method = 'POST';
+              continue;
+            }
+            if (/^https?:\/\//i.test(t)) url = t;
+          }
+          return { url: url || 'https://api.example.com/v1/endpoint', method: method || 'GET', headers, body };
+        }
+
+        function convert() {
+          const raw = input.value.trim();
+          if (!raw) { output.value = ''; return; }
+          const parsed = parseCurl(raw);
+          if (mode === 'headermock') {
+            outLabel.textContent = 'HeaderMock / ModHeader Import JSON';
+            const profile = [
+              {
+                title: 'Imported from cURL',
+                headers: parsed.headers.map((h) => ({ enabled: true, name: h.name, value: h.value, comment: '' })),
+                respHeaders: [],
+                filters: [{ enabled: true, type: 'url', value: parsed.url.split('?')[0] }],
+              },
+            ];
+            output.value = JSON.stringify(profile, null, 2);
+          } else {
+            outLabel.textContent = 'JavaScript fetch() Snippet';
+            const hdrObj = {};
+            parsed.headers.forEach((h) => { hdrObj[h.name] = h.value; });
+            const optsObj = { method: parsed.method, headers: hdrObj };
+            if (parsed.body) optsObj.body = parsed.body;
+            output.value = `const res = await fetch(${JSON.stringify(parsed.url)}, ${JSON.stringify(optsObj, null, 2)});\nconst data = await res.json();\nconsole.log(res.status, data);`;
+          }
+        }
+
+        tabHM.addEventListener('click', () => { mode = 'headermock'; tabHM.classList.add('active'); tabFetch.classList.remove('active'); convert(); });
+        tabFetch.addEventListener('click', () => { mode = 'fetch'; tabFetch.classList.add('active'); tabHM.classList.remove('active'); convert(); });
+        input.addEventListener('input', convert);
+        optRedact.addEventListener('change', convert);
+
+        document.getElementById('btn-sample').addEventListener('click', () => {
+          input.value = `curl 'https://api.acmesaas.io/v1/orders' \\\n  -H 'Authorization: Bearer sk_live_demo_token_9876' \\\n  -H 'X-Tenant-Id: staging-west' \\\n  -H 'Content-Type: application/json' \\\n  --data-raw '{"plan":"lifetime","amount":19}'`;
+          convert();
+        });
+
+        btnCopy.addEventListener('click', async () => {
+          if (!output.value) return;
+          await navigator.clipboard.writeText(output.value);
+          btnCopy.textContent = 'Copied!';
+          setTimeout(() => { btnCopy.textContent = 'Copy Output'; }, 1500);
+        });
+      })();
+    </script>
+  </body>
+</html>
