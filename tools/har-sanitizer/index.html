@@ -101,9 +101,10 @@
         <div class="checks">
           <label><input id="opt-auth" type="checkbox" checked /> Authorization / API Keys</label>
           <label><input id="opt-cookies" type="checkbox" checked /> Cookies &amp; Set-Cookie</label>
-          <label><input id="opt-jwt" type="checkbox" checked /> Bearer JWTs &amp; Stripe/OpenAI Keys</label>
+          <label><input id="opt-jwt" type="checkbox" checked /> JWTs, Key Prefixes &amp; JSON Secret Fields</label>
           <label><input id="opt-emails" type="checkbox" checked /> Emails in payloads</label>
-          <label><input id="opt-query" type="checkbox" checked /> Sensitive URL params (token, key, secret)</label>
+          <label><input id="opt-query" type="checkbox" checked /> Sensitive URL params</label>
+          <label><input id="opt-strip-resp" type="checkbox" /> Strip ALL response bodies</label>
         </div>
 
         <div id="dropzone" class="drop">
@@ -157,6 +158,7 @@
           jwt: document.getElementById('opt-jwt'),
           emails: document.getElementById('opt-emails'),
           query: document.getElementById('opt-query'),
+          stripResp: document.getElementById('opt-strip-resp'),
         };
 
         let rawHar = null;
@@ -166,19 +168,48 @@
         const AUTH_HEADERS = /^(authorization|proxy-authorization|x-api-key|api-key|x-auth-token|x-access-token|x-csrf-token|x-xsrf-token|x-session-token|private-token)$/i;
         const COOKIE_HEADERS = /^(cookie|set-cookie)$/i;
         const SENSITIVE_PARAMS = /^(token|access_token|refresh_token|id_token|api_key|apikey|key|secret|password|passwd|auth|signature|sig|session|session_id)$/i;
+        const SENSITIVE_JSON_KEYS = /(aws_secret_access_key|secret_?access_?key|client_?secret|private_?key|api_?key|access_?token|refresh_?token|id_?token|session_?token|auth_?token|signing_?secret|webhook_?secret|password|passwd|secret)/i;
 
         function scrubString(str, counter) {
           if (typeof str !== 'string' || !str) return str;
           let out = str;
           if (opts.jwt.checked) {
             out = out.replace(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g, () => { counter.bodies++; return '[REDACTED_JWT]'; });
-            out = out.replace(/\b(sk_live_|sk_test_|pk_live_|ghp_|gho_|github_pat_|xoxb-|xoxp-|AKIA|whsec_)[A-Za-z0-9_-]{8,}\b/g, (m, p) => { counter.bodies++; return p + '[REDACTED]'; });
+            out = out.replace(/\b(sk_live_|sk_test_|pk_live_|sk-ant-|sk-proj-|ghp_|gho_|github_pat_|lin_api_|xoxb-|xoxp-|AKIA|ASIA|whsec_)[A-Za-z0-9_-]{8,}\b/g, (m, p) => { counter.bodies++; return p + '[REDACTED]'; });
             out = out.replace(/Bearer\s+[A-Za-z0-9._-]{12,}/gi, () => { counter.bodies++; return 'Bearer [REDACTED_TOKEN]'; });
           }
           if (opts.emails.checked) {
             out = out.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, () => { counter.bodies++; return '[REDACTED_EMAIL]'; });
           }
           return out;
+        }
+
+        function scrubJsonValue(val, counter) {
+          if (typeof val === 'string') return scrubString(val, counter);
+          if (Array.isArray(val)) return val.map((item) => scrubJsonValue(item, counter));
+          if (val && typeof val === 'object') {
+            for (const k of Object.keys(val)) {
+              if (opts.jwt.checked && SENSITIVE_JSON_KEYS.test(k) && typeof val[k] === 'string' && val[k].length > 0) {
+                val[k] = '[REDACTED_SECRET]';
+                counter.bodies++;
+              } else {
+                val[k] = scrubJsonValue(val[k], counter);
+              }
+            }
+          }
+          return val;
+        }
+
+        function scrubPayload(text, counter) {
+          if (typeof text !== 'string' || !text) return text;
+          const trimmed = text.trim();
+          if ((trimmed.startsWith('{') && trimmed.endsWith('}')) || (trimmed.startsWith('[') && trimmed.endsWith(']'))) {
+            try {
+              const parsed = JSON.parse(text);
+              return JSON.stringify(scrubJsonValue(parsed, counter));
+            } catch {}
+          }
+          return scrubString(text, counter);
         }
 
         function redactHeaders(arr, counter) {
@@ -225,7 +256,7 @@
                 } catch {}
               }
               if (entry.request.postData && typeof entry.request.postData.text === 'string') {
-                entry.request.postData.text = scrubString(entry.request.postData.text, counter);
+                entry.request.postData.text = scrubPayload(entry.request.postData.text, counter);
               }
             }
             if (entry.response) {
@@ -234,7 +265,12 @@
                 for (const c of entry.response.cookies) { c.value = '[REDACTED_COOKIE]'; counter.headers++; }
               }
               if (entry.response.content && typeof entry.response.content.text === 'string') {
-                entry.response.content.text = scrubString(entry.response.content.text, counter);
+                if (opts.stripResp.checked) {
+                  entry.response.content.text = '[STRIPPED_RESPONSE_BODY]';
+                  counter.bodies++;
+                } else {
+                  entry.response.content.text = scrubPayload(entry.response.content.text, counter);
+                }
               }
             }
           }
