@@ -48,7 +48,24 @@ npx serve .
 If you want these workflows built directly into Chrome & Microsoft Edge without opening a separate tab:
 
 - **[HeaderMock](https://headermock.dev/)** ([Chrome Web Store](https://chromewebstore.google.com/detail/fgjdcpipckidknaakbofndpenomhdkbb) · [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/goeiomjheegnnlamhnedighdjgaldkbd)) — 100% local, zero-telemetry HTTP header modifier, URL redirector, 1-click ModHeader JSON importer, and REST/GraphQL API mocker.
-- **[ReelDock](https://headermock.dev/reeldock/)** ([Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/kdomkejmmebgadboefggmkbhkofejgcf)) — 100% local screen recorder with no 5-minute limit, 1-click live DOM privacy blur (emails/API keys/revenue), smooth click Auto-Zoom, and automatic `repro.md` bug reports.
+- **[ReelDock](https://headermock.dev/reeldock/)** ([Chrome Web Store](https://chromewebstore.google.com/detail/agbeipadkhhijcfhbhahieiafboalebo) · [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/kdomkejmmebgadboefggmkbhkofejgcf)) — 100% local screen recorder with no 5-minute limit, 1-click live DOM privacy blur (emails/API keys/revenue), smooth click Auto-Zoom, and automatic `repro.md` bug reports.
+
+---
+
+## Original Research Datasets
+
+- **[Top 50 SaaS & AI Websites `llms.txt` & GEO Readiness Benchmark](https://headermock.dev/research/top-50-saas-llms-txt/)** — Live HTTP audit of 50 top SaaS & AI sites (78% ship `/llms.txt`, 0/50 block `OAI-SearchBot`, 44% lack JSON-LD).
+- **[2026 AI & SaaS Hiring Benchmark (10,718 Live Jobs Across 51 Companies)](https://headermock.dev/research/ai-saas-salaries-2026/)** — Live Greenhouse, Ashby, and Lever salary & remote work dataset ($237.5K Eng/AI median, Anthropic $345K, 8 teams 100% remote).
+
+## Cloud Data & Automation APIs (Apify Store & MCP)
+
+Pure-HTTP, Pay-Per-Event APIs ready for **n8n**, **Make**, **Zapier**, and **AI / MCP agents**:
+
+- **[SEO & AI Readiness: `llms.txt`, AI Crawler & GEO/AEO Checker](https://apify.com/wei-devtools/ai-readiness-geo-auditor)** (`$5 / 1,000 domains`)
+- **[Greenhouse, Lever & Ashby Jobs Scraper — Salaries & Remote](https://apify.com/wei-devtools/ats-jobs-api-scraper)** (`from $1.05 / 1,000 jobs`)
+- **[Email, Social & Tech Stack Enricher: Website Contact Finder](https://apify.com/wei-devtools/website-contact-tech-enricher)** (`from $2.10 / 1,000 domains`)
+- **[Bulk Email Verifier & Validator: MX, SPF, DMARC & Provider](https://apify.com/wei-devtools/bulk-email-verifier-mx)** (`from $0.70 / 1,000 emails`)
+- **[Bulk URL Status, Redirect Chain & Broken Link Checker API](https://apify.com/wei-devtools/bulk-url-status-ssl-checker)** (`from $0.35 / 1,000 URLs`)
 
 ## Contributing
 
